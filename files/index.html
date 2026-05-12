@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Beacon — Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(139,92,246,0.3);border-radius:99px}
+
+/* ── TOKENS ── */
+:root{
+  --bg:        #0a0812;
+  --bg1:       #0f0c1a;
+  --bg2:       #141020;
+  --bg3:       #1a1530;
+  --bg4:       #201c38;
+
+  --purple:    #8b5cf6;
+  --purple2:   #a78bfa;
+  --purple3:   #c4b5fd;
+  --purple-d:  #6d28d9;
+  --purple-bg: rgba(139,92,246,0.08);
+  --purple-b:  rgba(139,92,246,0.2);
+
+  --white:     #f8f6ff;
+  --white2:    #c8c4d8;
+  --white3:    #7a7590;
+  --white4:    #3d3858;
+
+  --green:     #10d98c;
+  --green-b:   rgba(16,217,140,0.15);
+  --amber:     #f59e0b;
+  --amber-b:   rgba(245,158,11,0.12);
+  --red:       #ef4444;
+  --red-b:     rgba(239,68,68,0.12);
+  --red-br:    rgba(239,68,68,0.3);
+  --cyan:      #06b6d4;
+
+  --border:    rgba(139,92,246,0.12);
+  --border2:   rgba(139,92,246,0.22);
+
+  --r:         12px;
+  --r-s:       8px;
+  --font:      'Space Grotesk', sans-serif;
+  --mono:      'JetBrains Mono', monospace;
+}
+
+html{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font);
+  font-size:14px;
+  min-height:100vh;
+}
+
+/* ── STAR BG ── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(109,40,217,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(139,92,246,0.12) 0%, transparent 55%);
+  pointer-events:none;
+  z-index:0;
+}
+body{position:relative;z-index:1}
+
+/* ── LAYOUT ── */
+.layout{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  grid-template-rows:60px 1fr;
+  min-height:100vh;
+}
+
+/* ── TOPBAR ── */
+#topbar{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  padding:0 24px;
+  gap:16px;
+  background:rgba(15,12,26,0.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:-.02em;
+}
+.logo-gem{
+  width:32px;height:32px;
+  background:linear-gradient(135deg,var(--purple-d),var(--purple2));
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  box-shadow:0 0 20px rgba(139,92,246,0.4);
+}
+.logo-text{color:var(--white)}
+.logo-text em{color:var(--purple2);font-style:normal}
+
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+.status-chip{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 12px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:500;
+  font-family:var(--mono);
+  border:1px solid var(--border2);
+  background:var(--bg2);
+  color:var(--white2);
+  letter-spacing:.02em;
+}
+.chip-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.chip-dot.live{background:var(--green);box-shadow:0 0 8px var(--green);animation:chipblink 2s infinite}
+.chip-dot.warn{background:var(--amber)}
+.chip-dot.dead{background:var(--white4)}
+@keyframes chipblink{0%,100%{opacity:1}50%{opacity:.4}}
+
+#clock-display{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--white3);
+  padding:5px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--r-s);
+  background:var(--bg);
+  letter-spacing:.06em;
+  min-width:90px;
+  text-align:center;
+}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  background:rgba(15,12,26,0.7);
+  border-right:1px solid var(--border);
+  padding:20px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  overflow-y:auto;
+}
+
+.nav-label{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--white4);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:4px 8px 10px;
+  margin-top:8px;
+}
+.nav-label:first-child{margin-top:0}
+
+.nav-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;
+  border-radius:var(--r-s);
+  font-size:13px;
+  font-weight:500;
+  color:var(--white3);
+  cursor:pointer;
+  border:1px solid transparent;
+  background:transparent;
+  width:100%;
+  text-align:left;
+  transition:all .15s;
+}
+.nav-btn:hover{background:var(--purple-bg);color:var(--white2);border-color:var(--border)}
+.nav-btn.active{background:var(--purple-bg);color:var(--purple2);border-color:var(--purple-b)}
+.nav-btn svg{width:15px;height:15px;flex-shrink:0;opacity:.7}
+.nav-btn.active svg{opacity:1}
+
+.sidebar-divider{height:1px;background:var(--border);margin:8px 0}
+
+/* Phoenix card in sidebar */
+.phoenix-sidebar{
+  margin-top:auto;
+  padding:14px;
+  background:var(--bg2);
+  border:1px solid var(--purple-b);
+  border-radius:var(--r);
+  position:relative;
+  overflow:hidden;
+}
+.phoenix-sidebar::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--purple-d),var(--purple2),var(--cyan));
+}
+.ps-name{font-weight:600;font-size:13px;margin-bottom:3px;color:var(--white)}
+.ps-status{
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:8px;
+}
+.ps-cmd{
+  font-size:11px;color:var(--white3);
+  border-top:1px solid var(--border);
+  padding-top:8px;line-height:1.5;
+  font-style:italic;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* ── MAIN ── */
+#main{
+  overflow-y:auto;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+/* ── EMERGENCY BANNER ── */
+#emergency{
+  display:none;
+  align-items:center;
+  gap:14px;
+  padding:14px 18px;
+  background:var(--red-b);
+  border:1px solid var(--red-br);
+  border-radius:var(--r);
+  animation:emergencyPulse 1.2s infinite;
+}
+#emergency.show{display:flex}
+@keyframes emergencyPulse{
+  0%,100%{box-shadow:none}
+  50%{box-shadow:0 0 24px rgba(239,68,68,0.2)}
+}
+.em-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(239,68,68,0.15);
+  border:1px solid var(--red-br);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+  animation:emergencyPulse 1.2s infinite;
+}
+.em-body{flex:1}
+.em-title{font-weight:600;font-size:14px;color:var(--red);margin-bottom:2px}
+.em-sub{font-size:12px;color:var(--white3)}
+.em-close{
+  padding:6px 14px;border-radius:var(--r-s);
+  font-size:12px;font-family:var(--font);font-weight:500;
+  border:1px solid var(--red-br);background:transparent;
+  color:var(--red);cursor:pointer;
+  transition:background .15s;
+}
+.em-close:hover{background:var(--red-b)}
+
+/* ── STAT CARDS ── */
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.stat-card{
+  background:var(--bg1);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:18px 20px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.stat-card:hover{border-color:var(--border2)}
+.stat-card .sc-glow{
+  position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:transparent;
+}
+.stat-card.c-purple .sc-glow{background:linear-gradient(90deg,transparent,var(--purple),transparent)}
+.stat-card.c-green  .sc-glow{background:linear-gradient(90deg,transparent,var(--green),transparent)}
+.stat-card.c-amber  .sc-glow{background:linear-gradient(90deg,transparent,var(--amber),transparent)}
+.stat-card.c-red    .sc-glow{background:linear-gradient(90deg,transparent,var(--red),transparent)}
+
+.sc-label{
+  font-family:var(--mono);font-size:10px;
+  color:var(--white4);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.sc-value{
+  font-weight:700;font-size:30px;line-height:1;margin-bottom:6px;
+}
+.stat-card.c-purple .sc-value{color:var(--purple2)}
+.stat-card.c-green  .sc-value{color:var(--green)}
+.stat-card.c-amber  .sc-value{color:var(--amber)}
+.stat-card.c-red    .sc-value{color:var(--red)}
+.sc-sub{font-size:11px;color:var(--white3)}
+
+/* ── SECTION ── */
+.section-header{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+.section-header h2{
+  font-size:13px;font-weight:600;
+  color:var(--white2);letter-spacing:.04em;
+  text-transform:uppercase;font-family:var(--mono);
+  white-space:nowrap;
+}
+.section-line{flex:1;height:1px;background:var(--border)}
+.section-badge{
+  font-family:var(--mono);font-size:11px;color:var(--white4);
+  padding:2px 8px;border:1px solid var(--border);border-radius:99px;
+}
+
+/* ── QUICK CONTROLS ── */
+.qc-grid{display:flex;flex-wrap:wrap;gap:8px}
+.qc-btn{
+  padding:8px 16px;
+  border-radius:var(--r-s);
+  font-size:12px;font-weight:600;
+  font-family:var(--font);
+  cursor:pointer;
+  border:1px solid;
+  transition:all .15s;
+  letter-spacing:.02em;
+}
+.qc-btn:active{transform:scale(0.97)}
+.qc-btn.on{
+  border-color:rgba(16,217,140,0.3);
+  background:rgba(16,217,140,0.06);
+  color:var(--green);
+}
+.qc-btn.on:hover{background:rgba(16,217,140,0.12)}
+.qc-btn.off{
+  border-color:rgba(239,68,68,0.25);
+  background:rgba(239,68,68,0.05);
+  color:#f87171;
+}
+.qc-btn.off:hover{background:rgba(239,68,68,0.1)}
+.qc-sep{width:1px;height:28px;background:var(--border);align-self:center;margin:0 2px}
+
+/* ── ROOM GRID ── */
+#room-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(162px,1fr));
+  gap:10px;
+}
+
+.room-card{
+  background:var(--bg1);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:15px 14px 12px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .25s,box-shadow .25s;
+}
+.room-card:hover{border-color:var(--border2)}
+.room-card.warn{
+  border-color:rgba(245,158,11,0.35);
+  box-shadow:0 0 18px rgba(245,158,11,0.08);
+}
+.room-card.critical{
+  border-color:rgba(239,68,68,0.45);
+  box-shadow:0 0 24px rgba(239,68,68,0.12);
+  background:#0f0808;
+}
+
+.rc-stripe{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--purple-b);
+  transition:background .3s;
+}
+.room-card.warn    .rc-stripe{background:var(--amber)}
+.room-card.critical .rc-stripe{background:var(--red);animation:stripeFlash .8s infinite}
+@keyframes stripeFlash{0%,100%{opacity:1}50%{opacity:.5}}
+
+.rc-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:11px;
+}
+.rc-title{
+  font-weight:700;font-size:14px;color:var(--white);
+  line-height:1;
+}
+.rc-floor{font-size:10px;color:var(--white4);margin-top:2px;font-family:var(--mono)}
+
+.badge{
+  font-family:var(--mono);font-size:9px;font-weight:500;
+  padding:3px 7px;border-radius:5px;letter-spacing:.05em;
+  text-transform:uppercase;flex-shrink:0;
+}
+.badge.ok{background:rgba(16,217,140,0.1);color:var(--green);border:1px solid rgba(16,217,140,0.2)}
+.badge.warn{background:rgba(245,158,11,0.1);color:var(--amber);border:1px solid rgba(245,158,11,0.25)}
+.badge.critical{background:rgba(239,68,68,0.12);color:#f87171;border:1px solid rgba(239,68,68,0.3)}
+
+.rc-metrics{margin-bottom:10px;display:flex;flex-direction:column;gap:3px}
+.rc-row{
+  display:flex;justify-content:space-between;
+  font-size:12px;
+}
+.rc-k{color:var(--white4);font-family:var(--mono);font-size:10px;letter-spacing:.04em}
+.rc-v{color:var(--white2);font-weight:500}
+.rc-v.danger{color:#f87171;animation:textpulse 1s infinite}
+.rc-v.warn{color:var(--amber)}
+.rc-v.motion{color:var(--cyan)}
+@keyframes textpulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* temp progress */
+.temp-track{
+  height:3px;background:var(--bg4);
+  border-radius:2px;margin-bottom:11px;overflow:hidden;
+}
+.temp-fill{
+  height:100%;border-radius:2px;
+  transition:width .6s ease,background .4s;
+}
+
+/* light toggle */
+.light-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:10px;border-top:1px solid var(--border);
+}
+.light-info{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:10px;
+  color:var(--white4);letter-spacing:.04em;
+}
+.bulb{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--bg4);
+  border:1px solid var(--white4);
+  transition:background .2s,border-color .2s,box-shadow .2s;
+}
+.light-on .bulb{
+  background:var(--amber);
+  border-color:var(--amber);
+  box-shadow:0 0 10px rgba(245,158,11,0.5);
+}
+
+.toggle{position:relative;width:36px;height:20px;cursor:pointer;flex-shrink:0}
+.toggle input{position:absolute;opacity:0;width:0;height:0}
+.t-track{
+  position:absolute;inset:0;
+  background:var(--bg4);border-radius:10px;
+  border:1px solid var(--white4);
+  transition:background .2s,border-color .2s;
+}
+.toggle input:checked~.t-track{
+  background:rgba(245,158,11,0.2);
+  border-color:rgba(245,158,11,0.5);
+}
+.t-thumb{
+  position:absolute;top:3px;left:3px;
+  width:12px;height:12px;
+  border-radius:50%;background:var(--white3);
+  transition:transform .2s,background .2s,box-shadow .2s;
+  pointer-events:none;
+}
+.toggle input:checked~.t-track~.t-thumb{
+  transform:translateX(16px);
+  background:var(--amber);
+  box-shadow:0 0 8px rgba(245,158,11,0.5);
+}
+
+/* ── LOG PANELS ── */
+.log-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.panel{
+  background:var(--bg1);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+}
+.panel-head{
+  display:flex;align-items:center;gap:8px;
+  padding:11px 16px;
+  border-bottom:1px solid var(--border);
+  background:var(--bg2);
+}
+.panel-head h3{
+  font-family:var(--mono);font-size:11px;
+  font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--white3);
+}
+.ph-indicator{
+  width:6px;height:6px;border-radius:50%;
+  margin-left:auto;
+}
+
+.panel-body{
+  padding:6px;max-height:230px;overflow-y:auto;
+}
+
+.log-item{
+  display:flex;align-items:baseline;gap:8px;
+  padding:6px 8px;border-radius:6px;
+  font-size:12px;transition:background .1s;
+  cursor:default;
+}
+.log-item:hover{background:var(--bg2)}
+.log-ts{
+  font-family:var(--mono);font-size:10px;
+  color:var(--white4);min-width:36px;
+  letter-spacing:.02em;flex-shrink:0;
+}
+.log-msg{color:var(--white2);line-height:1.4}
+.log-msg.e-critical{color:#f87171}
+.log-msg.e-warning{color:var(--amber)}
+.log-msg.e-phoenix{color:var(--purple2)}
+.log-msg.e-info{color:var(--white2)}
+
+/* ── FOOTER ── */
+#footer{
+  padding:12px 24px;
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:11px;
+  color:var(--white4);
+  font-family:var(--mono);
+  background:var(--bg1);
+}
+#footer span+span::before{content:'·';margin-right:12px}
+.footer-right{margin-left:auto;color:var(--purple3)}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ── TOPBAR ── -->
+<header id="topbar">
+  <div class="logo">
+    <div class="logo-gem">⬡</div>
+    <span class="logo-text">Project <em>Beacon</em></span>
+  </div>
+
+  <div class="topbar-right">
+    <div class="status-chip" id="chip-ws">
+      <span class="chip-dot dead" id="dot-ws"></span>
+      <span id="lbl-ws">Connecting...</span>
+    </div>
+    <div class="status-chip" id="chip-ph">
+      <span class="chip-dot live"></span>
+      Phoenix Active
+    </div>
+    <div class="status-chip" id="chip-alert" style="display:none;border-color:rgba(239,68,68,0.3)">
+      <span class="chip-dot warn" style="background:var(--red)"></span>
+      <span id="lbl-alert">0 Alerts</span>
+    </div>
+    <div id="clock-display">--:--:--</div>
+  </div>
+</header>
+
+<!-- ── SIDEBAR ── -->
+<aside id="sidebar">
+  <div class="nav-label">Dashboard</div>
+  <button class="nav-btn active">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+    Overview
+  </button>
+  <button class="nav-btn">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12L5 8L8 10L11 5L14 9"/><line x1="2" y1="14" x2="14" y2="14"/></svg>
+    Analytics
+  </button>
+  <button class="nav-btn">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+    History
+  </button>
+
+  <div class="nav-label">Floors</div>
+  <button class="nav-btn" id="nav-f1" onclick="setFloorFilter(1)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="8" width="12" height="6" rx="1"/><path d="M5 8V6a3 3 0 0 1 6 0v2"/></svg>
+    Floor 1 — Rooms 1–6
+  </button>
+  <button class="nav-btn" id="nav-f2" onclick="setFloorFilter(2)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="8" width="12" height="6" rx="1"/><path d="M5 8V6a3 3 0 0 1 6 0v2"/></svg>
+    Floor 2 — Rooms 7–12
+  </button>
+  <button class="nav-btn" id="nav-fall" onclick="setFloorFilter(0)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M8 2v12"/></svg>
+    All Floors
+  </button>
+
+  <div class="nav-label">System</div>
+  <button class="nav-btn">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.5 3.5l1.5 1.5M11 11l1.5 1.5M3.5 12.5L5 11M11 5l1.5-1.5"/></svg>
+    Settings
+  </button>
+
+  <div class="sidebar-divider"></div>
+
+  <div class="phoenix-sidebar">
+    <div class="ps-name">Phoenix Wing 2</div>
+    <div class="ps-status">
+      <span style="width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);display:inline-block"></span>
+      Listening
+    </div>
+    <div class="ps-cmd" id="sidebar-last-cmd">No recent command</div>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main id="main">
+
+  <!-- Emergency Banner -->
+  <div id="emergency">
+    <div class="em-icon">🚨</div>
+    <div class="em-body">
+      <div class="em-title" id="em-title">Fire detected!</div>
+      <div class="em-sub" id="em-sub">Twilio emergency call placed. Evacuate immediately.</div>
+    </div>
+    <button class="em-close" onclick="document.getElementById('emergency').classList.remove('show')">Dismiss</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stat-grid">
+    <div class="stat-card c-green">
+      <div class="sc-label">Active rooms</div>
+      <div class="sc-value" id="s-active">—</div>
+      <div class="sc-sub">Motion detected</div>
+      <div class="sc-glow"></div>
+    </div>
+    <div class="stat-card c-purple">
+      <div class="sc-label">Avg temperature</div>
+      <div class="sc-value" id="s-temp">—</div>
+      <div class="sc-sub" id="s-temp-sub">All floors</div>
+      <div class="sc-glow"></div>
+    </div>
+    <div class="stat-card c-amber">
+      <div class="sc-label">Alerts today</div>
+      <div class="sc-value" id="s-alerts">0</div>
+      <div class="sc-sub">Warnings + critical</div>
+      <div class="sc-glow"></div>
+    </div>
+    <div class="stat-card c-purple">
+      <div class="sc-label">System</div>
+      <div class="sc-value" style="font-size:18px" id="s-sys">Online</div>
+      <div class="sc-sub" id="s-uptime">Beacon server running</div>
+      <div class="sc-glow"></div>
+    </div>
+  </div>
+
+  <!-- Quick Controls -->
+  <div>
+    <div class="section-header">
+      <h2>Quick controls</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="qc-grid">
+      <button class="qc-btn on"  onclick="ctrlAll(1)">All Lights ON</button>
+      <button class="qc-btn off" onclick="ctrlAll(0)">All Lights OFF</button>
+      <div class="qc-sep"></div>
+      <button class="qc-btn on"  onclick="ctrlFloor(1,1)">Floor 1 ON</button>
+      <button class="qc-btn off" onclick="ctrlFloor(1,0)">Floor 1 OFF</button>
+      <div class="qc-sep"></div>
+      <button class="qc-btn on"  onclick="ctrlFloor(2,1)">Floor 2 ON</button>
+      <button class="qc-btn off" onclick="ctrlFloor(2,0)">Floor 2 OFF</button>
+    </div>
+  </div>
+
+  <!-- Room Grid -->
+  <div>
+    <div class="section-header">
+      <h2>Classrooms</h2>
+      <div class="section-line"></div>
+      <div class="section-badge" id="room-count">12 rooms</div>
+    </div>
+    <div id="room-grid"></div>
+  </div>
+
+  <!-- Log panels -->
+  <div class="log-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Event Log</h3>
+        <div class="ph-indicator" style="background:var(--red)"></div>
+      </div>
+      <div class="panel-body" id="event-log"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Phoenix Commands</h3>
+        <div class="ph-indicator" style="background:var(--purple)"></div>
+      </div>
+      <div class="panel-body" id="phoenix-log"></div>
+    </div>
+  </div>
+
+</main>
+
+</div><!-- .layout -->
+
+<script>
+/* ================================================================
+   PROJECT BEACON — Dashboard JS
+   Connects to Node.js server via WebSocket.
+   Falls back to live demo simulation if server is offline.
+================================================================ */
+
+const BACKEND = `${location.protocol}//${location.hostname}:3000`;
+
+// ── CLASSROOM MAP ── (matches Voice_model.py exactly)
+const CLASSROOMS = {
+  1: {1:'V10',2:'V11',3:'V12',4:'V13',5:'V14',6:'V15'},
+  2: {7:'V10',8:'V11',9:'V12',10:'V13',11:'V14',12:'V15'}
+};
+
+// ── STATE ──
+const pinState   = {1:{},2:{}};   // pinState[floor][pin] = value string
+const sensorData = {1:null,2:null};
+let alertCount   = 0;
+let floorFilter  = 0;
+let startTime    = Date.now();
+
+// ── CLOCK ──
+setInterval(()=>{
+  const n=new Date();
+  document.getElementById('clock-display').textContent=
+    [n.getHours(),n.getMinutes(),n.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');
+},1000);
+
+// ── UPTIME ──
+setInterval(()=>{
+  const s=Math.floor((Date.now()-startTime)/1000);
+  document.getElementById('s-uptime').textContent=
+    `Uptime ${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s`;
+},1000);
+
+// ── WEBSOCKET ──
+let ws,wsConnected=false;
+function connectWS(){
+  try{
+    ws=new WebSocket(BACKEND.replace(/^http/,'ws'));
+    ws.onopen=()=>{
+      wsConnected=true;
+      const d=document.getElementById('dot-ws');
+      d.className='chip-dot live';
+      document.getElementById('lbl-ws').textContent='Live';
+    };
+    ws.onclose=()=>{
+      wsConnected=false;
+      document.getElementById('dot-ws').className='chip-dot dead';
+      document.getElementById('lbl-ws').textContent='Reconnecting';
+      setTimeout(connectWS,3000);
+    };
+    ws.onmessage=(e)=>handleWS(JSON.parse(e.data));
+    ws.onerror=()=>{};
+  }catch(e){startDemo();}
+}
+
+function handleWS(msg){
+  if(msg.type==='snapshot'){
+    [1,2].forEach(f=>{
+      if(msg.state[f]){
+        Object.assign(pinState[f], msg.state[f].pins||{});
+        if(msg.state[f].sensor) sensorData[f]=msg.state[f].sensor;
+      }
+    });
+    renderAll();
+    return;
+  }
+  if(msg.type==='sensor'){
+    sensorData[msg.floor]=msg;
+    // update pin state from sensor
+    if(msg.temp     !==undefined) pinState[msg.floor]['V1']=String(msg.temp);
+    if(msg.humidity !==undefined) pinState[msg.floor]['V2']=String(msg.humidity);
+    if(msg.fire_status)           pinState[msg.floor]['V40']=msg.fire_status;
+    renderAllCards();
+    updateStats();
+    checkEmergency(msg.floor, msg.fire_status||'normal');
+    return;
+  }
+  if(msg.type==='pin_update'){
+    pinState[msg.floor][msg.pin]=String(msg.value);
+    renderAllCards();
+    if(msg.source==='phoenix'){
+      appendPhoenixLog(`${msg.pin}→${msg.value} (voice cmd)`);
+      document.getElementById('sidebar-last-cmd').textContent=`${msg.pin} → ${msg.value}`;
+    }
+    return;
+  }
+  if(msg.type==='floor_update'){
+    const f=msg.floor;
+    Object.values(CLASSROOMS[f]).forEach(p=>{ pinState[f][p]=String(msg.value); });
+    renderAllCards();
+    return;
+  }
+  if(msg.type==='all_update'){
+    [1,2].forEach(f=>Object.values(CLASSROOMS[f]).forEach(p=>{ pinState[f][p]=String(msg.value); }));
+    renderAllCards();
+    return;
+  }
+}
+
+// ── EMERGENCY ──
+function checkEmergency(floor, fireStatus){
+  if(fireStatus==='fire detected'){
+    document.getElementById('emergency').classList.add('show');
+    document.getElementById('em-title').textContent=`🔥 Fire detected — Floor ${floor}`;
+    appendEventLog(`floor_${floor}`,`FIRE DETECTED on Floor ${floor}`,'e-critical');
+    alertCount++;
+    document.getElementById('s-alerts').textContent=alertCount;
+    document.getElementById('chip-alert').style.display='flex';
+    document.getElementById('lbl-alert').textContent=`${alertCount} Alert${alertCount>1?'s':''}`;
+  }
+  if(fireStatus==='fire ended'){
+    document.getElementById('emergency').classList.remove('show');
+    appendEventLog(`floor_${floor}`,`Fire resolved — Floor ${floor}`,'e-info');
+  }
+}
+
+// ── RENDER ──
+function renderAll(){
+  for(let r=1;r<=12;r++) renderCard(r);
+  updateStats();
+}
+function renderAllCards(){
+  for(let r=1;r<=12;r++) renderCard(r);
+  updateStats();
+}
+
+function getRoomFloor(room){ return room<=6?1:2; }
+
+function getRoomPin(room){
+  const f=getRoomFloor(room);
+  return CLASSROOMS[f][room];
+}
+
+function getLightState(room){
+  const f=getRoomFloor(room);
+  const p=getRoomPin(room);
+  return pinState[f][p]==='1';
+}
+
+function getSensor(room){
+  const f=getRoomFloor(room);
+  return sensorData[f]||null;
+}
+
+function getLevel(sensor){
+  if(!sensor) return 'ok';
+  const fs=sensor.fire_status||'';
+  if(fs==='fire detected'||sensor.flame||sensor.smoke>800) return 'critical';
+  if(sensor.temp>37||sensor.smoke>400) return 'warn';
+  return 'ok';
+}
+
+function renderCard(room){
+  const grid=document.getElementById('room-grid');
+  const id=`rc-${room}`;
+  let card=document.getElementById(id);
+  if(!card){
+    card=document.createElement('div');
+    card.id=id;
+    // insert in numeric order
+    const existing=[...grid.querySelectorAll('[id^="rc-"]')];
+    const after=existing.find(c=>parseInt(c.id.split('-')[1])>room);
+    if(after) grid.insertBefore(card,after);
+    else grid.appendChild(card);
+  }
+
+  const floor  = getRoomFloor(room);
+  const sensor = getSensor(room);
+  const light  = getLightState(room);
+  const level  = getLevel(sensor);
+
+  const temp    = sensor ? parseFloat(sensor.temp).toFixed(1)    : '—';
+  const hum     = sensor ? parseFloat(sensor.humidity).toFixed(0) : '—';
+  const smoke   = sensor ? parseInt(sensor.smoke)                  : 0;
+  const motion  = sensor ? sensor.motion                           : 0;
+  const tempPct = sensor ? Math.min(100,((parseFloat(sensor.temp)-20)/25)*100) : 0;
+  const barCol  = parseFloat(temp)>38 ? 'var(--red)' : parseFloat(temp)>35 ? 'var(--amber)' : 'var(--purple)';
+
+  const smokeVal = smoke>800
+    ? `<span class="rc-v danger">DANGER</span>`
+    : smoke>400
+      ? `<span class="rc-v warn">${smoke}</span>`
+      : `<span class="rc-v">${smoke||'—'}</span>`;
+
+  const motionVal = motion
+    ? `<span class="rc-v motion">Detected</span>`
+    : `<span class="rc-v">None</span>`;
+
+  const tempClass = parseFloat(temp)>38?'danger':parseFloat(temp)>35?'warn':'';
+  const badgeMap = {ok:'OK',warn:'WARN',critical:'FIRE'};
+
+  card.className=`room-card ${level==='critical'?'critical':level==='warn'?'warn':''}`;
+
+  // Apply floor filter
+  card.style.display=(floorFilter===0||getRoomFloor(room)===floorFilter)?'':'none';
+
+  card.innerHTML=`
+    <div class="rc-stripe"></div>
+    <div class="rc-head">
+      <div>
+        <div class="rc-title">Room ${room}</div>
+        <div class="rc-floor">Floor ${floor}</div>
+      </div>
+      <span class="badge ${level==='critical'?'critical':level==='warn'?'warn':'ok'}">${badgeMap[level]||'OK'}</span>
+    </div>
+    <div class="rc-metrics">
+      <div class="rc-row"><span class="rc-k">TEMP</span><span class="rc-v ${tempClass}">${temp!=='—'?temp+'°C':'—'}</span></div>
+      <div class="rc-row"><span class="rc-k">HUMID</span><span class="rc-v">${hum!=='—'?hum+'%':'—'}</span></div>
+      <div class="rc-row"><span class="rc-k">SMOKE</span>${smokeVal}</div>
+      <div class="rc-row"><span class="rc-k">MOTION</span>${motionVal}</div>
+    </div>
+    <div class="temp-track"><div class="temp-fill" style="width:${tempPct}%;background:${barCol}"></div></div>
+    <div class="light-row ${light?'light-on':''}">
+      <span class="light-info"><span class="bulb"></span>LIGHT</span>
+      <label class="toggle">
+        <input type="checkbox" ${light?'checked':''} onchange="roomToggle(${room},${floor},this.checked)">
+        <div class="t-track"></div>
+        <div class="t-thumb"></div>
+      </label>
+    </div>`;
+}
+
+// ── STATS ──
+function updateStats(){
+  const sensors=[sensorData[1],sensorData[2]].filter(Boolean);
+  const active=sensors.reduce((a,s)=>a+(s.motion?1:0),0)*6; // rough
+  const temps=sensors.map(s=>parseFloat(s.temp)).filter(t=>!isNaN(t));
+  const avg=temps.length ? (temps.reduce((a,b)=>a+b,0)/temps.length) : null;
+
+  document.getElementById('s-active').textContent=active||'—';
+  if(avg!==null){
+    const el=document.getElementById('s-temp');
+    el.textContent=avg.toFixed(1)+'°C';
+    el.style.color=avg>38?'var(--red)':avg>35?'var(--amber)':'var(--green)';
+  }
+}
+
+// ── CONTROLS ──
+function roomToggle(room,floor,val){
+  const pin=getRoomPin(room);
+  pinState[floor][pin]=val?'1':'0';
+  fetch(`${BACKEND}/dashboard/control`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({floor,room,value:val?1:0})
+  }).catch(()=>{});
+  appendEventLog(`room_${room}`,`Room ${room} light ${val?'ON':'OFF'} (dashboard)`,'e-info');
+  appendPhoenixLog(`Room ${room} → ${val?'ON':'OFF'} (dashboard)`);
+}
+
+function ctrlFloor(floor,val){
+  [1,2,3,4,5,6,7,8,9,10,11,12].filter(r=>getRoomFloor(r)===floor).forEach(r=>{
+    pinState[floor][getRoomPin(r)]=val?'1':'0';
+  });
+  renderAllCards();
+  fetch(`${BACKEND}/dashboard/floor`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({floor,value:val})
+  }).catch(()=>{});
+  appendEventLog('system',`Floor ${floor} all lights ${val?'ON':'OFF'}`,'e-info');
+}
+
+function ctrlAll(val){
+  [1,2].forEach(f=>{
+    Object.values(CLASSROOMS[f]).forEach(p=>{pinState[f][p]=val?'1':'0';});
+  });
+  renderAllCards();
+  fetch(`${BACKEND}/dashboard/all`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({value:val})
+  }).catch(()=>{});
+  appendEventLog('system',`All lights ${val?'ON':'OFF'} (dashboard)`,'e-info');
+}
+
+// ── FLOOR FILTER ──
+function setFloorFilter(f){
+  floorFilter=f;
+  ['nav-f1','nav-f2','nav-fall'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  const map={1:'nav-f1',2:'nav-f2',0:'nav-fall'};
+  document.getElementById(map[f]).classList.add('active');
+  const visible=f===0?12:6;
+  document.getElementById('room-count').textContent=`${visible} rooms`;
+  renderAllCards();
+}
+
+// ── LOGS ──
+const MAX=60;
+function ts(){const n=new Date();return [n.getHours(),n.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':')}
+
+function appendEventLog(src,msg,cls){
+  const p=document.getElementById('event-log');
+  const el=document.createElement('div');
+  el.className='log-item';
+  el.innerHTML=`<span class="log-ts">${ts()}</span><span class="log-msg ${cls||'e-info'}">${src} — ${msg}</span>`;
+  p.prepend(el);
+  while(p.children.length>MAX)p.lastChild.remove();
+}
+
+function appendPhoenixLog(msg){
+  const p=document.getElementById('phoenix-log');
+  const el=document.createElement('div');
+  el.className='log-item';
+  el.innerHTML=`<span class="log-ts">${ts()}</span><span class="log-msg e-phoenix">${msg}</span>`;
+  p.prepend(el);
+  document.getElementById('sidebar-last-cmd').textContent=msg;
+  while(p.children.length>MAX)p.lastChild.remove();
+}
+
+// ── DEMO SIMULATION ──
+function startDemo(){
+  document.getElementById('lbl-ws').textContent='Demo';
+  // Seed demo sensor data
+  [1,2].forEach(f=>{
+    sensorData[f]={
+      floor:f,temp:28+Math.random()*6,humidity:55+Math.random()*20,
+      smoke:50+Math.random()*120,flame:0,motion:Math.random()>.4?1:0,
+      fire_status:'normal'
+    };
+    Object.values(CLASSROOMS[f]).forEach(p=>{ pinState[f][p]=Math.random()>.5?'1':'0'; });
+  });
+  renderAll();
+  appendEventLog('system','Dashboard started — demo mode (server offline)','e-info');
+  appendPhoenixLog('"Phoenix Wing 2 activated" — voice wake');
+  appendPhoenixLog('"All lights on" — executed');
+
+  setInterval(()=>{
+    const f=Math.random()>.5?1:2;
+    const s=sensorData[f];
+    s.temp    =Math.max(24,Math.min(42,s.temp+(Math.random()-.48)*0.7));
+    s.humidity=Math.max(40,Math.min(85,s.humidity+(Math.random()-.5)*1));
+    s.smoke   =Math.max(0,Math.min(950,s.smoke+(Math.random()-.5)*25));
+    s.motion  =Math.random()>.85?(s.motion?0:1):s.motion;
+    s.fire_status=s.smoke>850?'fire detected':s.fire_status==='fire detected'&&s.smoke<500?'fire ended':'normal';
+    renderAllCards();
+    updateStats();
+    checkEmergency(f,s.fire_status);
+  },2000);
+}
+
+// ── LOAD HISTORY ──
+function loadHistory(){
+  fetch(`${BACKEND}/dashboard/logs?limit=30`)
+    .then(r=>r.json())
+    .then(logs=>{
+      logs.slice(0,20).reverse().forEach(e=>{
+        const cls=e.event==='pin_update'||e.source==='phoenix'?'e-phoenix':
+                  e.event==='dashboard_control'?'e-info':'e-info';
+        if(e.source==='phoenix') appendPhoenixLog(e.details||e.event);
+        else appendEventLog(`floor_${e.floor}`,e.details||e.event,cls);
+      });
+    }).catch(()=>{});
+
+  // Load full pin state
+  fetch(`${BACKEND}/dashboard/state`)
+    .then(r=>r.json())
+    .then(state=>{
+      [1,2].forEach(f=>{
+        if(state[f]){
+          Object.assign(pinState[f],state[f].pins||{});
+          if(state[f].sensor) sensorData[f]=state[f].sensor;
+        }
+      });
+      renderAll();
+    }).catch(()=>{});
+}
+
+// ── INIT ──
+renderAll();       // render empty cards first
+loadHistory();     // try to load from server
+connectWS();       // connect WebSocket
+
+// Start demo after 2s if not connected
+setTimeout(()=>{ if(!wsConnected) startDemo(); }, 2000);
+</script>
+</body>
+</html>
