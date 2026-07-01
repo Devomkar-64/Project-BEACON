@@ -13,45 +13,41 @@ from chatbot import ask_gpt
 AssistantName = "Phoenix Wing 2"
 system_active = False
 
-FLOOR_TOKENS = {
-    1: "tyhXFNiqrGV0P0p8aceljo_DgjVI7KYi",
-    2: "13Ce8jEq6dCwzz68toCHd-H1Ziqg41gu"
-}
+BACKEND = "https://blah-designate-thirstily.ngrok-free.dev "
+FLOOR = 2
 
 CLASSROOMS = {
     1: {1: "V10", 2: "V11", 3: "V12", 4: "V13", 5: "V14", 6: "V15"},
     2: {7: "V10", 8: "V11", 9: "V12", 10: "V13", 11: "V14", 12: "V15"}
 }
 
-TEMP_PIN = "V0"
-HUM_PIN = "V1"
-GAS_PIN = "V2"
+TEMP_PIN = "V1"
+HUM_PIN = "V2"
+GAS_PIN = "V0"
 FIRE_PIN = "V40"
 TERMINAL_PIN = "V20"
 
-TWILIO_SID = "ACb9b63cf8b67441cfa36f84313ec8a1f6"
-TWILIO_AUTH = "7140f330648de0554d2f9de577a87d31"
-TWILIO_FROM = "+14255376357"
+TWILIO_SID = "ACf003eb6747cea65dc03df7bc94d345d0"
+TWILIO_AUTH = "bd3cc71b98a981dfb9ca552f2fbfd755"
+TWILIO_FROM = "+16093072751"
 CALL_TO = "+919834899560"
 
 twilio_client = Client(TWILIO_SID, TWILIO_AUTH)
 
 CALL_COOLDOWN = 30
 last_call_time = 0
-fire_active_floor = {2: False}
+fire_active_floor = {1: False, 2: False}
 
 # =====================================================
-# 🔧 BLYNK FUNCTIONS
+# 🔧 SERVER FUNCTIONS
 # =====================================================
 
 def update_pin(floor, pin, value):
-    token = FLOOR_TOKENS[floor]
-    url = f"https://blynk.cloud/external/api/update?token={token}&{pin}={value}"
-    requests.get(url, timeout=5)
+    url = f"{BACKEND}/pin/update"
+    requests.post(url, json={"floor": floor, "pin": pin, "value": value, "source": "phoenix"}, timeout=5)
 
 def get_pin(floor, pin):
-    token = FLOOR_TOKENS[floor]
-    url = f"https://blynk.cloud/external/api/get?token={token}&{pin}"
+    url = f"{BACKEND}/pin/get?floor={floor}&pin={pin}"
     return requests.get(url, timeout=5).text.strip()
 
 def log_terminal(floor, message):
@@ -78,9 +74,19 @@ def check_environment(floor):
 # =====================================================
 
 def control_all_lights(state):
-    for floor in FLOOR_TOKENS:
-        for pin in CLASSROOMS[floor].values():
-            update_pin(floor, pin, state)
+    for pin in CLASSROOMS[FLOOR].values():
+        update_pin(FLOOR, pin, state)
+
+
+def control_buzzer(state):
+    try:
+        requests.post(
+            f"{BACKEND}/dashboard/buzzer",
+            json={"floor": FLOOR, "value": state, "source": "phoenix"},
+            timeout=5
+        )
+    except Exception:
+        print("Failed to send buzzer command to backend.")
 
 # =====================================================
 # 🔥 FIRE MONITOR
@@ -113,18 +119,18 @@ def fire_monitor_loop():
     global fire_active_floor
 
     while True:
-        status = get_fire_status(2)
+        status = get_fire_status(FLOOR)
 
-        if status == "1" and not fire_active_floor[2]:
-            fire_active_floor[2] = True
-            speak("Warning. Fire detected on floor 2.")
-            log_terminal(2, "Fire detected!")
-            trigger_call(2)
+        if status.lower() == "fire detected" and not fire_active_floor[FLOOR]:
+            fire_active_floor[FLOOR] = True
+            speak(f"Warning. Fire detected on floor {FLOOR}.")
+            log_terminal(FLOOR, "Fire detected!")
+            trigger_call(FLOOR)
 
-        elif status == "0" and fire_active_floor[2]:
-            fire_active_floor[2] = False
-            speak("Fire resolved on floor 2.")
-            log_terminal(2, "Fire resolved.")
+        elif status.lower() in ["0", "normal", "fire ended"] and fire_active_floor[FLOOR]:
+            fire_active_floor[FLOOR] = False
+            speak(f"Fire resolved on floor {FLOOR}.")
+            log_terminal(FLOOR, "Fire resolved.")
 
         time.sleep(3)
 
@@ -144,8 +150,18 @@ def execute_command(cmd):
         speak("Lights turned off.")
         return
 
+    if "buzzer" in cmd and "on" in cmd:
+        control_buzzer(1)
+        speak("Buzzer activated.")
+        return
+
+    if "buzzer" in cmd and "off" in cmd:
+        control_buzzer(0)
+        speak("Buzzer turned off.")
+        return
+
     if "check environment" in cmd or "temperature" in cmd:
-        check_environment(2)
+        check_environment(FLOOR)
         return
 
     # 🧠 Chatbot fallback

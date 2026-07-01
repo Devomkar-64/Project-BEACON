@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,6 +80,7 @@ body{position:relative;z-index:1}
   grid-template-rows:60px 1fr;
   min-height:100vh;
 }
+.hidden{display:none}
 
 /* ── TOPBAR ── */
 #topbar{
@@ -562,15 +564,15 @@ body{position:relative;z-index:1}
 <!-- ── SIDEBAR ── -->
 <aside id="sidebar">
   <div class="nav-label">Dashboard</div>
-  <button class="nav-btn active">
+  <button class="nav-btn active" id="nav-overview" onclick="showView('overview')">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
     Overview
   </button>
-  <button class="nav-btn">
+  <button class="nav-btn" id="nav-analytics" onclick="showView('analytics')">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12L5 8L8 10L11 5L14 9"/><line x1="2" y1="14" x2="14" y2="14"/></svg>
     Analytics
   </button>
-  <button class="nav-btn">
+  <button class="nav-btn" id="nav-history" onclick="showView('history')">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
     History
   </button>
@@ -609,6 +611,7 @@ body{position:relative;z-index:1}
 
 <!-- ── MAIN ── -->
 <main id="main">
+<div id="overview-panel" class="page-section">
 
   <!-- Emergency Banner -->
   <div id="emergency">
@@ -663,6 +666,9 @@ body{position:relative;z-index:1}
       <div class="qc-sep"></div>
       <button class="qc-btn on"  onclick="ctrlFloor(2,1)">Floor 2 ON</button>
       <button class="qc-btn off" onclick="ctrlFloor(2,0)">Floor 2 OFF</button>
+      <div class="qc-sep"></div>
+      <button class="qc-btn on"  onclick="ctrlBuzzer(1)">Buzzer ON</button>
+      <button class="qc-btn off" onclick="ctrlBuzzer(0)">Buzzer OFF</button>
     </div>
   </div>
 
@@ -693,7 +699,61 @@ body{position:relative;z-index:1}
       <div class="panel-body" id="phoenix-log"></div>
     </div>
   </div>
+</div>
 
+  <div id="analytics-panel" class="page-section hidden">
+    <div class="section-header">
+      <h2>Analytics</h2>
+      <div class="section-line"></div>
+      <div class="section-badge">Floor 2</div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card c-amber">
+        <div class="sc-label">Avg smoke</div>
+        <div class="sc-value" id="analytics-smoke">—</div>
+        <div class="sc-sub">Last 20 readings</div>
+        <div class="sc-glow"></div>
+      </div>
+      <div class="stat-card c-red">
+        <div class="sc-label">Critical events</div>
+        <div class="sc-value" id="analytics-critical">—</div>
+        <div class="sc-sub">Smoke + fire</div>
+        <div class="sc-glow"></div>
+      </div>
+      <div class="stat-card c-green">
+        <div class="sc-label">Latest temp</div>
+        <div class="sc-value" id="analytics-temp">—</div>
+        <div class="sc-sub">All floors</div>
+        <div class="sc-glow"></div>
+      </div>
+      <div class="stat-card c-purple">
+        <div class="sc-label">Latest humidity</div>
+        <div class="sc-value" id="analytics-humidity">—</div>
+        <div class="sc-sub">All floors</div>
+        <div class="sc-glow"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Smoke History</h3>
+      </div>
+      <div class="panel-body" id="analytics-history"></div>
+    </div>
+  </div>
+
+  <div id="history-panel" class="page-section hidden">
+    <div class="section-header">
+      <h2>History</h2>
+      <div class="section-line"></div>
+      <div class="section-badge">All floors</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Sensor log</h3>
+      </div>
+      <div class="panel-body" id="history-log"></div>
+    </div>
+  </div>
 </main>
 
 </div><!-- .layout -->
@@ -704,8 +764,7 @@ body{position:relative;z-index:1}
    Connects to Node.js server via WebSocket.
    Falls back to live demo simulation if server is offline.
 ================================================================ */
-
-const BACKEND = `${location.protocol}//${location.hostname}:3000`;
+const BACKEND = window.location.origin;
 
 // ── CLASSROOM MAP ── (matches Voice_model.py exactly)
 const CLASSROOMS = {
@@ -782,8 +841,9 @@ function handleWS(msg){
     pinState[msg.floor][msg.pin]=String(msg.value);
     renderAllCards();
     if(msg.source==='phoenix'){
-      appendPhoenixLog(`${msg.pin}→${msg.value} (voice cmd)`);
-      document.getElementById('sidebar-last-cmd').textContent=`${msg.pin} → ${msg.value}`;
+      const display = msg.pin === 'V20' ? msg.value : `${msg.pin} → ${msg.value} (voice cmd)`;
+      appendPhoenixLog(display);
+      document.getElementById('sidebar-last-cmd').textContent=msg.pin === 'V20' ? display : `${msg.pin} → ${msg.value}`;
     }
     return;
   }
@@ -848,8 +908,8 @@ function getSensor(room){
 function getLevel(sensor){
   if(!sensor) return 'ok';
   const fs=sensor.fire_status||'';
-  if(fs==='fire detected'||sensor.flame||sensor.smoke>800) return 'critical';
-  if(sensor.temp>37||sensor.smoke>400) return 'warn';
+  if(fs==='fire detected'||sensor.flame||sensor.smoke>2400) return 'critical';
+  if(sensor.temp>37||sensor.smoke>1200) return 'warn';
   return 'ok';
 }
 
@@ -879,9 +939,9 @@ function renderCard(room){
   const tempPct = sensor ? Math.min(100,((parseFloat(sensor.temp)-20)/25)*100) : 0;
   const barCol  = parseFloat(temp)>38 ? 'var(--red)' : parseFloat(temp)>35 ? 'var(--amber)' : 'var(--purple)';
 
-  const smokeVal = smoke>800
+  const smokeVal = smoke>2400
     ? `<span class="rc-v danger">DANGER</span>`
-    : smoke>400
+    : smoke>1200
       ? `<span class="rc-v warn">${smoke}</span>`
       : `<span class="rc-v">${smoke||'—'}</span>`;
 
@@ -974,6 +1034,18 @@ function ctrlAll(val){
   appendEventLog('system',`All lights ${val?'ON':'OFF'} (dashboard)`,'e-info');
 }
 
+function ctrlBuzzer(val){
+  pinState[2]['BUZZER']=val?'1':'0';
+  pinState[2]['RED_LED']=val?'1':'0';
+  renderAllCards();
+  fetch(`${BACKEND}/dashboard/buzzer`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({floor:2,value:val})
+  }).catch(()=>{});
+  appendEventLog('system',`Buzzer ${val?'ON':'OFF'} (dashboard)`,'e-info');
+  appendPhoenixLog(`Buzzer ${val?'ON':'OFF'}`);
+}
+
 // ── FLOOR FILTER ──
 function setFloorFilter(f){
   floorFilter=f;
@@ -983,6 +1055,14 @@ function setFloorFilter(f){
   const visible=f===0?12:6;
   document.getElementById('room-count').textContent=`${visible} rooms`;
   renderAllCards();
+}
+
+function showView(view){
+  ['overview','analytics','history'].forEach(name=>{
+    document.getElementById(name+'-panel').classList.toggle('hidden', name!==view);
+    const btn=document.getElementById('nav-'+name);
+    if(btn) btn.classList.toggle('active', name===view);
+  });
 }
 
 // ── LOGS ──
@@ -1032,7 +1112,7 @@ function startDemo(){
     s.humidity=Math.max(40,Math.min(85,s.humidity+(Math.random()-.5)*1));
     s.smoke   =Math.max(0,Math.min(950,s.smoke+(Math.random()-.5)*25));
     s.motion  =Math.random()>.85?(s.motion?0:1):s.motion;
-    s.fire_status=s.smoke>850?'fire detected':s.fire_status==='fire detected'&&s.smoke<500?'fire ended':'normal';
+    s.fire_status=s.smoke>2400?'fire detected':s.fire_status==='fire detected'&&s.smoke<500?'fire ended':'normal';
     renderAllCards();
     updateStats();
     checkEmergency(f,s.fire_status);
@@ -1064,15 +1144,50 @@ function loadHistory(){
       });
       renderAll();
     }).catch(()=>{});
+
+  fetch(`${BACKEND}/dashboard/history/2?limit=20`)
+    .then(r=>r.json())
+    .then(rows=>{
+      const analytics=document.getElementById('analytics-history');
+      const history=document.getElementById('history-log');
+      const stats={smoke:[],critical:0};
+      analytics.innerHTML='';
+      history.innerHTML='';
+
+      rows.slice().reverse().forEach(row=>{
+        const smoke = parseInt(row.smoke)||0;
+        stats.smoke.push(smoke);
+        if(smoke>2400||row.fire_status==='fire detected') stats.critical++;
+
+        const line=document.createElement('div');
+        line.className='log-item';
+        line.innerHTML=`<span class="log-ts">${new Date(row.timestamp).toLocaleString()}</span><span class="log-msg">Smoke ${smoke}${row.fire_status?` · ${row.fire_status}`:''}</span>`;
+        analytics.appendChild(line.cloneNode(true));
+        history.appendChild(line);
+      });
+
+      const avgSmoke = stats.smoke.length ? Math.round(stats.smoke.reduce((a,b)=>a+b,0)/stats.smoke.length) : '—';
+      document.getElementById('analytics-smoke').textContent = avgSmoke;
+      document.getElementById('analytics-critical').textContent = stats.critical || '0';
+      document.getElementById('analytics-temp').textContent = sensorData[2] ? `${parseFloat(sensorData[2].temp).toFixed(1)}°C` : '—';
+      document.getElementById('analytics-humidity').textContent = sensorData[2] ? `${parseFloat(sensorData[2].humidity).toFixed(0)}%` : '—';
+    }).catch(()=>{});
 }
 
 // ── INIT ──
 renderAll();       // render empty cards first
 loadHistory();     // try to load from server
 connectWS();       // connect WebSocket
+showView('overview');
 
-// Start demo after 2s if not connected
-setTimeout(()=>{ if(!wsConnected) startDemo(); }, 2000);
+// Start demo after 5s if no sensor data received
+let demoStarted=false;
+setTimeout(()=>{
+  if(!demoStarted && !sensorData[1] && !sensorData[2]){
+    startDemo();
+    demoStarted=true;
+  }
+}, 5000);
 </script>
 </body>
 </html>

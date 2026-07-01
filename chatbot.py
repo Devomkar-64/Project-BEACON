@@ -4,7 +4,7 @@ from groq import Groq
 
 print("🔥 USING GROQ API")
 
-client = Groq(api_key=os.environ.get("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"))
+client = Groq(api_key=os.environ.get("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"))
 
 MEMORY_FILE = "memory.json"
 

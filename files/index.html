@@ -663,6 +663,8 @@ body{position:relative;z-index:1}
       <div class="qc-sep"></div>
       <button class="qc-btn on"  onclick="ctrlFloor(2,1)">Floor 2 ON</button>
       <button class="qc-btn off" onclick="ctrlFloor(2,0)">Floor 2 OFF</button>
+      <div class="qc-sep"></div>
+      <button class="qc-btn" id="red-light-btn" onclick="toggleRedLight()" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:var(--red)">🔴 Red Light OFF</button>
     </div>
   </div>
 
@@ -848,8 +850,8 @@ function getSensor(room){
 function getLevel(sensor){
   if(!sensor) return 'ok';
   const fs=sensor.fire_status||'';
-  if(fs==='fire detected'||sensor.flame||sensor.smoke>800) return 'critical';
-  if(sensor.temp>37||sensor.smoke>400) return 'warn';
+  if(fs==='fire detected'||sensor.flame||sensor.smoke>2400) return 'critical';
+  if(sensor.temp>37||sensor.smoke>1200) return 'warn';
   return 'ok';
 }
 
@@ -879,9 +881,9 @@ function renderCard(room){
   const tempPct = sensor ? Math.min(100,((parseFloat(sensor.temp)-20)/25)*100) : 0;
   const barCol  = parseFloat(temp)>38 ? 'var(--red)' : parseFloat(temp)>35 ? 'var(--amber)' : 'var(--purple)';
 
-  const smokeVal = smoke>800
+  const smokeVal = smoke>2400
     ? `<span class="rc-v danger">DANGER</span>`
-    : smoke>400
+    : smoke>1200
       ? `<span class="rc-v warn">${smoke}</span>`
       : `<span class="rc-v">${smoke||'—'}</span>`;
 
@@ -974,6 +976,24 @@ function ctrlAll(val){
   appendEventLog('system',`All lights ${val?'ON':'OFF'} (dashboard)`,'e-info');
 }
 
+function toggleRedLight(){
+  const btn=document.getElementById('red-light-btn');
+  const isOn=btn.textContent.includes('ON');
+  const newState=isOn?0:1;
+  
+  fetch(`${BACKEND}/pin/update`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({floor:2,pin:'RED_LED',value:newState,source:'dashboard'})
+  }).catch(()=>{});
+  
+  btn.textContent=newState?'🔴 Red Light ON':'🔴 Red Light OFF';
+  btn.style.background=newState?'rgba(239,68,68,0.25)':'rgba(239,68,68,0.15)';
+  btn.style.borderColor=newState?'rgba(239,68,68,0.5)':'rgba(239,68,68,0.3)';
+  
+  appendEventLog('system',`Red Light ${newState?'ON':'OFF'} (dashboard)`,'e-info');
+  appendPhoenixLog(`Red Light → ${newState?'ON':'OFF'} (dashboard)`);
+}
+
 // ── FLOOR FILTER ──
 function setFloorFilter(f){
   floorFilter=f;
@@ -1032,7 +1052,7 @@ function startDemo(){
     s.humidity=Math.max(40,Math.min(85,s.humidity+(Math.random()-.5)*1));
     s.smoke   =Math.max(0,Math.min(950,s.smoke+(Math.random()-.5)*25));
     s.motion  =Math.random()>.85?(s.motion?0:1):s.motion;
-    s.fire_status=s.smoke>850?'fire detected':s.fire_status==='fire detected'&&s.smoke<500?'fire ended':'normal';
+    s.fire_status=s.smoke>2400?'fire detected':s.fire_status==='fire detected'&&s.smoke<500?'fire ended':'normal';
     renderAllCards();
     updateStats();
     checkEmergency(f,s.fire_status);

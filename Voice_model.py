@@ -18,7 +18,7 @@ AssistantName = "Phoenix Wing 2"
 # Example: "http://192.168.1.15:3000"
 # =====================================================
 
-SERVER_URL = "http://localhost:3000"
+SERVER_URL = "https://blah-designate-thirstily.ngrok-free.dev "
 
 # 6 Classrooms per floor (total 12) — UNCHANGED
 CLASSROOMS = {
@@ -229,15 +229,15 @@ def execute_command(command):
 
     for room in range(1, 13):
 
-        if f"cl{room} on" in command:
+        if f"classroom {room} on" in command or f"cl{room} on" in command:
             control_classroom(room, 1)
             return
 
-        if f"cl{room} off" in command:
+        if f"classroom {room} off" in command or f"cl{room} off" in command:
             control_classroom(room, 0)
             return
 
-        if f"check cl{room}" in command:
+        if f"classroom {room} status" in command or f"check classroom {room}" in command or f"check cl{room}" in command:
             check_classroom(room)
             return
 

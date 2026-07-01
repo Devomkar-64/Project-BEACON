@@ -33,13 +33,14 @@
 // ⚙️  CONFIGURE THESE BEFORE FLASHING
 // ============================================================
 
-#define FLOOR         1          // 1 or 2
-#define WIFI_SSID     "YOUR_WIFI_NAME"
-#define WIFI_PASS     "YOUR_WIFI_PASSWORD"
+#define FLOOR         2          // 1 or 2 — FLOOR 2 THIS BOARD
+#define WIFI_SSID     "STEAMLAB"        // ← CHANGE THIS
+#define WIFI_PASS     "11111111"    // ← CHANGE THIS
 
 // IP of the computer running server.js
-// Run ipconfig (Windows) or ifconfig (Mac/Linux) to find it
-#define SERVER_IP     "192.168.1.100"
+// Run: ipconfig (Windows) → find "IPv4 Address" under your WiFi adapter
+// EXAMPLE: 192.168.1.100 — CHANGE THIS TO YOUR COMPUTER'S IP
+#define SERVER_IP     "192.168.137.71"         // ← CHANGE THIS
 #define SERVER_PORT   3000
 
 // ============================================================
@@ -48,15 +49,15 @@
 
 #define DHT_PIN       4
 #define DHT_TYPE      DHT11
-#define MQ2_PIN       34
-#define FLAME_PIN     35
-#define MOTION_PIN    27
-#define BUZZER_PIN    25
-#define RED_LED_PIN   26
+#define MQ2_PIN       35
+#define FLAME_PIN     19
+#define MOTION_PIN    18
+#define BUZZER_PIN    33
+#define RED_LED_PIN   32
 
 // Classroom light pins — V10 to V15
 // Matches CLASSROOMS map in Voice_model.py
-const int LIGHT_PINS[6] = {2, 5, 18, 19, 21, 22};
+const int LIGHT_PINS[6] = {13, 12, 14, 27, 26, 25};
 // index 0 = V10 (room 1 or 7), 1 = V11 (room 2 or 8), etc.
 
 DHT dht(DHT_PIN, DHT_TYPE);
@@ -68,11 +69,21 @@ DHT dht(DHT_PIN, DHT_TYPE);
 bool lightState[6]     = {false};
 bool fireActive        = false;
 bool buzzerActive      = false;
+bool emergencyActive   = false;
+bool emergencyFlashOn  = false;
+unsigned long emergencyStart    = 0;
+unsigned long lastFlashToggle   = 0;
+unsigned long bootTime          = 0;
+unsigned long fireConfirmStart  = 0;
+int fireConfirmCount          = 0;
+unsigned long fireWarmupEnd     = 0;
+bool lastMotion         = false;
+float lastTemp         = NAN;
+float lastHumidity     = NAN;
 unsigned long lastDataSend    = 0;
 unsigned long lastCommandPoll = 0;
 unsigned long lastBuzzerTime  = 0;
 
-const char* SERVER = "http://" SERVER_IP ":" + String(SERVER_PORT);
 char serverBase[64];
 
 // ============================================================
@@ -104,6 +115,7 @@ void setup() {
   snprintf(serverBase, sizeof(serverBase), "http://%s:%d", SERVER_IP, SERVER_PORT);
 
   // WiFi
+  bootTime = millis();
   Serial.printf("Connecting to %s ", WIFI_SSID);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   while (WiFi.status() != WL_CONNECTED) {
@@ -133,8 +145,28 @@ void loop() {
     pollCommands();
   }
 
-  // Buzzer auto-stop after 10 seconds
-  if (buzzerActive && now - lastBuzzerTime >= 10000) {
+  if (emergencyActive) {
+    if (now - lastFlashToggle >= 200) {
+      emergencyFlashOn = !emergencyFlashOn;
+      for (int i = 0; i < 6; i++) {
+        digitalWrite(LIGHT_PINS[i], emergencyFlashOn ? HIGH : LOW);
+      }
+      digitalWrite(BUZZER_PIN, emergencyFlashOn ? HIGH : LOW);
+      digitalWrite(RED_LED_PIN, emergencyFlashOn ? HIGH : LOW);
+      lastFlashToggle = now;
+    }
+
+    if (now - emergencyStart >= 8000) {
+      emergencyActive = false;
+      buzzerActive = false;
+      for (int i = 0; i < 6; i++) {
+        digitalWrite(LIGHT_PINS[i], lightState[i] ? HIGH : LOW);
+      }
+      digitalWrite(BUZZER_PIN, LOW);
+      digitalWrite(RED_LED_PIN, LOW);
+      Serial.println("[EMERGENCY] Emergency pattern ended.");
+    }
+  } else if (buzzerActive && now - lastBuzzerTime >= 10000) {
     digitalWrite(BUZZER_PIN, LOW);
     digitalWrite(RED_LED_PIN, LOW);
     buzzerActive = false;
@@ -152,48 +184,95 @@ void sendSensorData() {
   float humidity = dht.readHumidity();
   int   smoke    = analogRead(MQ2_PIN);
   bool  flame    = (digitalRead(FLAME_PIN) == LOW);   // LOW = fire
-  bool  motion   = (digitalRead(MOTION_PIN) == HIGH);
+  bool  motion   = (digitalRead(MOTION_PIN) == LOW);  // LOW = motion detected
 
-  // Validate DHT reading
-  if (isnan(temp) || isnan(humidity)) {
-    Serial.println("[Sensor] DHT read failed, skipping.");
-    return;
+  // Validate DHT reading and retry once if needed
+  bool dhtOk = !isnan(temp) && !isnan(humidity);
+  if (!dhtOk) {
+    Serial.println("[Sensor] DHT read failed, retrying.");
+    delay(250);
+    temp     = dht.readTemperature();
+    humidity = dht.readHumidity();
+    dhtOk = !isnan(temp) && !isnan(humidity);
+  }
+
+  if (dhtOk) {
+    lastTemp     = temp;
+    lastHumidity = humidity;
+  } else {
+    Serial.println("[Sensor] DHT still failed, using last known values if available.");
+    if (!isnan(lastTemp)) temp = lastTemp;
+    if (!isnan(lastHumidity)) humidity = lastHumidity;
+  }
+
+  // Motion sensor toggles classroom 8 in the server
+  if (motion != lastMotion) {
+    lastMotion = motion;
+    char cmdUrl[128];
+    int value = motion ? 1 : 0;
+    snprintf(cmdUrl, sizeof(cmdUrl), "%s/dashboard/control", serverBase);
+    StaticJsonDocument<128> cmdDoc;
+    cmdDoc["floor"] = 2;
+    cmdDoc["room"]  = 8;
+    cmdDoc["value"] = value;
+    cmdDoc["source"] = "esp32";
+    String cmdPayload;
+    serializeJson(cmdDoc, cmdPayload);
+
+    HTTPClient cmdHttp;
+    cmdHttp.begin(cmdUrl);
+    cmdHttp.addHeader("Content-Type", "application/json");
+    int cmdCode = cmdHttp.POST(cmdPayload);
+    if (cmdCode > 0) {
+      Serial.printf("[Motion] Room 8 %s → %d\n", motion ? "ON" : "OFF", value);
+    } else {
+      Serial.printf("[Motion] Failed control POST: %d\n", cmdCode);
+    }
+    cmdHttp.end();
   }
 
   // Determine fire status string
   // This is the EXACT same string Voice_model.py checks:
   // "fire detected" and "fire ended"
   String fireStatus = "normal";
-  if (flame || smoke > 800) {
-    if (!fireActive) {
-      fireActive = true;
-      fireStatus = "fire detected";
-      // Trigger buzzer + red LED
-      digitalWrite(BUZZER_PIN, HIGH);
-      digitalWrite(RED_LED_PIN, HIGH);
-      buzzerActive   = true;
-      lastBuzzerTime = millis();
-      Serial.println("[ALERT] FIRE DETECTED!");
+  bool fireCondition = (flame || smoke > 2400);
+
+  if (fireWarmupEnd == 0) {
+    fireWarmupEnd = bootTime + 15000;
+  }
+
+  if (millis() > fireWarmupEnd) {
+    if (fireCondition) {
+      if (fireConfirmCount == 0) {
+        fireConfirmStart = millis();
+      }
+      fireConfirmCount++;
     } else {
-      fireStatus = "fire detected";   // already active, keep reporting
+      fireConfirmCount = 0;
     }
-  } else {
-    if (fireActive) {
-      fireActive = false;
-      fireStatus = "fire ended";
-      digitalWrite(BUZZER_PIN, LOW);
-      digitalWrite(RED_LED_PIN, LOW);
-      Serial.println("[OK] Fire resolved.");
-    } else {
-      fireStatus = "normal";
-    }
+  }
+
+  if (fireConfirmCount >= 4 && !fireActive && millis() - fireConfirmStart >= 3000) {
+    fireActive = true;
+    fireStatus = "fire detected";
+    emergencyActive = true;
+    emergencyStart = millis();
+    lastFlashToggle = millis();
+    emergencyFlashOn = false;
+    Serial.println("[ALERT] Fire confirmed. Starting emergency pattern.");
+  } else if (fireActive && !fireCondition) {
+    fireActive = false;
+    fireStatus = "fire ended";
+    Serial.println("[OK] Fire resolved.");
+  } else if (fireActive) {
+    fireStatus = "fire detected";
   }
 
   // Build JSON payload
   StaticJsonDocument<256> doc;
   doc["floor"]       = FLOOR;
-  doc["temp"]        = temp;
-  doc["humidity"]    = humidity;
+  if (!isnan(temp))        doc["temp"]        = temp;
+  if (!isnan(humidity))    doc["humidity"]    = humidity;
   doc["smoke"]       = smoke;
   doc["flame"]       = flame ? 1 : 0;
   doc["motion"]      = motion ? 1 : 0;
@@ -207,6 +286,7 @@ void sendSensorData() {
   snprintf(url, sizeof(url), "%s/esp32/data", serverBase);
 
   HTTPClient http;
+  Serial.printf("[Debug] POST URL: %s\n", url);
   http.begin(url);
   http.addHeader("Content-Type", "application/json");
   int code = http.POST(payload);
@@ -246,12 +326,25 @@ void pollCommands() {
         const char* value = cmd["value"];
         int         val   = atoi(value);
 
-        // Map V10–V15 to light pin index
         int idx = pinToIndex(pin);
         if (idx >= 0 && idx < 6) {
           lightState[idx] = (val == 1);
-          digitalWrite(LIGHT_PINS[idx], lightState[idx] ? HIGH : LOW);
+          if (!emergencyActive) {
+            digitalWrite(LIGHT_PINS[idx], lightState[idx] ? HIGH : LOW);
+          }
           Serial.printf("[Light] %s → %s\n", pin, lightState[idx] ? "ON" : "OFF");
+        } else if (strcmp(pin, "BUZZER") == 0) {
+          buzzerActive = (val == 1);
+          if (!emergencyActive) {
+            digitalWrite(BUZZER_PIN, buzzerActive ? HIGH : LOW);
+          }
+          if (buzzerActive) lastBuzzerTime = millis();
+          Serial.printf("[Buzzer] %s\n", buzzerActive ? "ON" : "OFF");
+        } else if (strcmp(pin, "RED_LED") == 0) {
+          if (!emergencyActive) {
+            digitalWrite(RED_LED_PIN, val ? HIGH : LOW);
+          }
+          Serial.printf("[Red LED] %s\n", val ? "ON" : "OFF");
         }
       }
     }

@@ -40,7 +40,11 @@ const wss    = new WebSocket.Server({ server });
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // ============================================================
 // SIMPLE FILE-BASED STORAGE  (no native DB dependency)
@@ -73,6 +77,11 @@ const store = loadData();
 if (!store.events)     store.events = [];
 if (!store.sensor_log) store.sensor_log = [];
 if (!store.commands)   store.commands = [];
+
+// Reset fire status on restart to avoid stale emergency state after server reboot.
+store.pins[1]['V40'] = 'normal';
+store.pins[2]['V40'] = 'normal';
+saveData();
 
 // ============================================================
 // IN-MEMORY STATE
@@ -135,6 +144,13 @@ const PIN_HUM    = 'V2';
 const PIN_SMOKE  = 'V0';   // MQ2 on V0
 const PIN_FIRE   = 'V40';
 
+// Reset fire status on restart to avoid stale emergency state after server reboot.
+if (!store.pins[1]) store.pins[1] = {};
+if (!store.pins[2]) store.pins[2] = {};
+store.pins[1][PIN_FIRE] = 'normal';
+store.pins[2][PIN_FIRE] = 'normal';
+saveData();
+
 // ============================================================
 // ROUTE 1 — GET PIN VALUE
 // Used by Voice_model.py  get_pin(floor, pin)
@@ -178,7 +194,8 @@ app.post('/pin/update', (req, res) => {
   });
 
   // Queue command for ESP32 to pick up
-  if (Object.values(CLASSROOMS[floor] || {}).includes(pin)) {
+  const cmdPins = [...Object.values(CLASSROOMS[floor] || {}), 'BUZZER', 'RED_LED'];
+  if (cmdPins.includes(pin)) {
     store.commands.push({ id: Date.now(), floor, pin, value: String(value), sent: false, ts: Date.now() });
     saveData();
   }
@@ -238,6 +255,9 @@ app.get('/esp32/commands/:floor', (req, res) => {
   const floor = parseInt(req.params.floor);
 
   const cmds = store.commands.filter(c => c.floor === floor && !c.sent);
+  if (cmds.length > 0) {
+    console.log(`[ESP32] Floor ${floor} has ${cmds.length} pending command(s):`, cmds.map(c => `${c.pin}=${c.value}`).join(', '));
+  }
   cmds.forEach(c => { c.sent = true; c.ts = Date.now(); });
   if (cmds.length > 0) saveData();
 
@@ -251,18 +271,27 @@ app.get('/esp32/commands/:floor', (req, res) => {
 // ============================================================
 
 app.post('/dashboard/control', (req, res) => {
-  const { floor, room, value } = req.body;
+  console.log('[CONTROL] Dashboard command received:', req.body);
+  const { floor, room, value, source } = req.body;
 
-  if (!floor || !room) return res.status(400).json({ error: 'floor and room required' });
+  if (!floor || !room) {
+    console.log('[CONTROL] ❌ Missing floor or room:', { floor, room });
+    return res.status(400).json({ error: 'floor and room required' });
+  }
 
   const pin = CLASSROOMS[floor]?.[room];
-  if (!pin) return res.status(400).json({ error: `Room ${room} not on floor ${floor}` });
+  if (!pin) {
+    console.log('[CONTROL] ❌ Invalid room for floor:', { floor, room });
+    return res.status(400).json({ error: `Room ${room} not on floor ${floor}` });
+  }
 
+  console.log(`[CONTROL] ✅ Queuing command: Floor ${floor}, Room ${room}, ${value ? 'ON' : 'OFF'} (Pin: ${pin})`);
+  const eventSource = source || 'dashboard';
   setPinValue(floor, pin, value);
   store.commands.push({ id: Date.now(), floor, pin, value: String(value), sent: false, ts: Date.now() });
-  logEvent(floor, pin, 'dashboard_control', `Room ${room} → ${value ? 'ON' : 'OFF'}`, 'dashboard');
+  logEvent(floor, pin, 'dashboard_control', `Room ${room} → ${value ? 'ON' : 'OFF'}`, eventSource);
 
-  broadcast({ type: 'pin_update', floor, pin, value: String(value), source: 'dashboard', room });
+  broadcast({ type: 'pin_update', floor, pin, value: String(value), source: eventSource, room });
 
   res.json({ ok: true });
 });
@@ -295,6 +324,21 @@ app.post('/dashboard/all', (req, res) => {
   saveData();
   logEvent(null, null, 'dashboard_all', `All lights → ${value ? 'ON' : 'OFF'}`, 'dashboard');
   broadcast({ type: 'all_update', value: String(value) });
+  res.json({ ok: true });
+});
+
+app.post('/dashboard/buzzer', (req, res) => {
+  const { floor, value, source } = req.body;
+  if (!floor || value === undefined) return res.status(400).json({ error: 'floor and value required' });
+
+  const eventSource = source || 'dashboard';
+  ['BUZZER', 'RED_LED'].forEach(pin => {
+    setPinValue(floor, pin, value);
+    store.commands.push({ id: Date.now() + Math.random(), floor, pin, value: String(value), sent: false, ts: Date.now() });
+    broadcast({ type: 'pin_update', floor, pin, value: String(value), source: eventSource });
+  });
+
+  logEvent(floor, null, 'dashboard_buzzer', `Buzzer ${value ? 'ON' : 'OFF'}`, eventSource);
   res.json({ ok: true });
 });
 

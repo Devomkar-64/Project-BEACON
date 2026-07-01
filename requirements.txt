@@ -1,0 +1,7 @@
+requests
+twilio
+SpeechRecognition
+PyAudio
+edge-tts
+pygame
+groq

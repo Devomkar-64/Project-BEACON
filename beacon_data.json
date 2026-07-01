@@ -1,0 +1,2186 @@
+{
+  "pins": {
+    "1": {
+      "V40": "normal",
+      "V1": "28",
+      "V2": "65.6",
+      "V0": "0",
+      "V10": "1",
+      "V11": "1",
+      "V12": "1",
+      "V13": "1",
+      "V14": "1",
+      "V15": "1"
+    },
+    "2": {
+      "V40": "normal",
+      "V1": "28.1",
+      "V2": "67",
+      "V0": "1136",
+      "V10": "1",
+      "V11": "1",
+      "V12": "1",
+      "V13": "1",
+      "V14": "1",
+      "V15": "1",
+      "BUZZER": "1",
+      "RED_LED": "1"
+    }
+  },
+  "events": [
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:49:06.738Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:49:18.327Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:49:21.396Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:00.400Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:01.933Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:02.552Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:03.336Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:03.705Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:03.952Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:04.147Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:04.362Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:04.528Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:04.689Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:04.856Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:05.057Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:05.241Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:05.408Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:05.598Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:05.775Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:05.989Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:06.223Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:06.357Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:06.537Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:06.735Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:06.914Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:07.083Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:07.276Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:07.473Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:07.653Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:07.834Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:08.056Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:08.352Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:08.538Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:08.720Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:08.968Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:09.100Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:09.319Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:09.504Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:09.684Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:09.907Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:10.111Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:10.326Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:10.544Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:10.765Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:51:11.443Z"
+    },
+    {
+      "floor": 2,
+      "pin": "V11",
+      "event": "dashboard_control",
+      "details": "Room 8 → ON",
+      "source": "esp32",
+      "timestamp": "2026-06-29T09:52:53.365Z"
+    },
+    {
+      "floor": 2,
+      "pin": "V11",
+      "event": "dashboard_control",
+      "details": "Room 8 → OFF",
+      "source": "esp32",
+      "timestamp": "2026-06-29T09:53:01.945Z"
+    },
+    {
+      "floor": 2,
+      "pin": "V11",
+      "event": "dashboard_control",
+      "details": "Room 8 → ON",
+      "source": "esp32",
+      "timestamp": "2026-06-29T09:53:17.625Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:59:10.648Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:59:11.467Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:59:15.772Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T09:59:18.672Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:11:58.482Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:11:59.964Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:16:45.990Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:16:48.135Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:12.001Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:13.701Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_floor",
+      "details": "Floor 2 all → OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:16.854Z"
+    },
+    {
+      "floor": 1,
+      "pin": "",
+      "event": "dashboard_floor",
+      "details": "Floor 1 all → OFF",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:18.368Z"
+    },
+    {
+      "floor": 0,
+      "pin": "",
+      "event": "dashboard_all",
+      "details": "All lights → ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:20.894Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:25.972Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:26.712Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:26.917Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:27.056Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:27.226Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:27.418Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:27.607Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:27.821Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:27.932Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:28.106Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:28.260Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:28.476Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:28.639Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:28.792Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:28.956Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:29.177Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:29.357Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:29.532Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:29.801Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:29.889Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:30.058Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:30.253Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:30.459Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:30.676Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:30.751Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:30.927Z"
+    },
+    {
+      "floor": 2,
+      "pin": "",
+      "event": "dashboard_buzzer",
+      "details": "Buzzer ON",
+      "source": "dashboard",
+      "timestamp": "2026-06-29T10:19:31.069Z"
+    }
+  ],
+  "sensor_log": [
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 67,
+      "smoke": 1110,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:39:58.341Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.2,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:40:02.352Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.1,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:40:35.296Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 68,
+      "smoke": 1111,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:41:01.165Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.1,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:41:04.946Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 69,
+      "smoke": 1109,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:41:39.433Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.2,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:41:55.999Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 70,
+      "smoke": 1105,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:42:41.258Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.2,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:42:55.674Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 70,
+      "smoke": 1108,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:43:24.036Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.5,
+      "humidity": 70,
+      "smoke": 1109,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:43:49.816Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.5,
+      "humidity": 70,
+      "smoke": 1107,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:44:02.823Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.3,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:46:30.566Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.3,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:46:36.409Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.3,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:48:52.509Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.3,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:49:18.798Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.3,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:49:20.841Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 67,
+      "smoke": 1151,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:49:27.265Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.3,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:50:35.585Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 68,
+      "smoke": 1142,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:50:41.877Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.4,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:50:44.951Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 68,
+      "smoke": 1141,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:50:47.070Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.4,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:51:01.819Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.4,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:51:10.734Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 68,
+      "smoke": 1138,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:51:12.586Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.4,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:51:21.486Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.5,
+      "humidity": 69,
+      "smoke": 1141,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:52:24.513Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:52:35.218Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.5,
+      "humidity": 68,
+      "smoke": 1145,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:52:39.819Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:52:41.101Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.5,
+      "humidity": 68,
+      "smoke": 1142,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:52:47.591Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:53:05.021Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.7,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:54:32.869Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:54:49.503Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.1,
+      "humidity": 65,
+      "smoke": 1149,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:56:17.019Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:56:20.701Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 65,
+      "smoke": 1145,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:56:35.169Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:56:39.125Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 65,
+      "smoke": 1143,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:56:41.015Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.5,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:56:44.051Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 65,
+      "smoke": 1146,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:56:45.887Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 66,
+      "smoke": 1151,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:56:57.602Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 69,
+      "smoke": 1148,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:58:46.623Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.5,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:58:48.174Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:59:11.481Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T09:59:28.706Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.5,
+      "humidity": 71,
+      "smoke": 1153,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:00:51.398Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:01:23.272Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.5,
+      "humidity": 68,
+      "smoke": 1147,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:03:15.121Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 68,
+      "smoke": 1149,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:09:30.079Z"
+    },
+    {
+      "floor": 1,
+      "temp": 27.9,
+      "humidity": 65.7,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:09:42.023Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.7,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:11:33.576Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.7,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:11:41.011Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.5,
+      "humidity": 68,
+      "smoke": 1151,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:11:54.629Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 67,
+      "smoke": 1138,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:16:35.908Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.1,
+      "humidity": 67,
+      "smoke": 1138,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:16:37.984Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:17:10.288Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.1,
+      "humidity": 67,
+      "smoke": 1138,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:17:11.986Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:17:31.460Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28,
+      "humidity": 67,
+      "smoke": 1137,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:17:36.172Z"
+    },
+    {
+      "floor": 1,
+      "temp": 28,
+      "humidity": 65.6,
+      "smoke": 0,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:19:08.949Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.1,
+      "humidity": 67,
+      "smoke": 1139,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:19:16.510Z"
+    },
+    {
+      "floor": 2,
+      "temp": 28.1,
+      "humidity": 67,
+      "smoke": 1136,
+      "flame": 0,
+      "motion": 0,
+      "fire_status": "normal",
+      "timestamp": "2026-06-29T10:19:29.758Z"
+    }
+  ],
+  "commands": [
+    {
+      "id": 1782728351986.439,
+      "floor": 1,
+      "pin": "V10",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352136
+    },
+    {
+      "id": 1782728351989.9177,
+      "floor": 1,
+      "pin": "V11",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352136
+    },
+    {
+      "id": 1782728351991.3318,
+      "floor": 1,
+      "pin": "V12",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352136
+    },
+    {
+      "id": 1782728351994.4377,
+      "floor": 1,
+      "pin": "V13",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352136
+    },
+    {
+      "id": 1782728351995.836,
+      "floor": 1,
+      "pin": "V14",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352136
+    },
+    {
+      "id": 1782728351996.5374,
+      "floor": 1,
+      "pin": "V15",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352136
+    },
+    {
+      "id": 1782728351996.3442,
+      "floor": 2,
+      "pin": "V10",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352552
+    },
+    {
+      "id": 1782728351997.7717,
+      "floor": 2,
+      "pin": "V11",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352552
+    },
+    {
+      "id": 1782728351998.5386,
+      "floor": 2,
+      "pin": "V12",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352552
+    },
+    {
+      "id": 1782728351998.6912,
+      "floor": 2,
+      "pin": "V13",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352552
+    },
+    {
+      "id": 1782728351999.4011,
+      "floor": 2,
+      "pin": "V14",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352552
+    },
+    {
+      "id": 1782728352000.0933,
+      "floor": 2,
+      "pin": "V15",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728352552
+    },
+    {
+      "id": 1782728353691.5974,
+      "floor": 1,
+      "pin": "V10",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354038
+    },
+    {
+      "id": 1782728353692.169,
+      "floor": 1,
+      "pin": "V11",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354038
+    },
+    {
+      "id": 1782728353693.5413,
+      "floor": 1,
+      "pin": "V12",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354038
+    },
+    {
+      "id": 1782728353693.1465,
+      "floor": 1,
+      "pin": "V13",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354038
+    },
+    {
+      "id": 1782728353694.3564,
+      "floor": 1,
+      "pin": "V14",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354038
+    },
+    {
+      "id": 1782728353695.9417,
+      "floor": 1,
+      "pin": "V15",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354038
+    },
+    {
+      "id": 1782728353696.9404,
+      "floor": 2,
+      "pin": "V10",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354595
+    },
+    {
+      "id": 1782728353697.6128,
+      "floor": 2,
+      "pin": "V11",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354595
+    },
+    {
+      "id": 1782728353698.8508,
+      "floor": 2,
+      "pin": "V12",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354595
+    },
+    {
+      "id": 1782728353699.2476,
+      "floor": 2,
+      "pin": "V13",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354595
+    },
+    {
+      "id": 1782728353699.5103,
+      "floor": 2,
+      "pin": "V14",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354595
+    },
+    {
+      "id": 1782728353700.94,
+      "floor": 2,
+      "pin": "V15",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728354595
+    },
+    {
+      "id": 1782728356842.267,
+      "floor": 2,
+      "pin": "V10",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728357400
+    },
+    {
+      "id": 1782728356845.091,
+      "floor": 2,
+      "pin": "V11",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728357400
+    },
+    {
+      "id": 1782728356847.565,
+      "floor": 2,
+      "pin": "V12",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728357400
+    },
+    {
+      "id": 1782728356850.4214,
+      "floor": 2,
+      "pin": "V13",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728357400
+    },
+    {
+      "id": 1782728356852.0679,
+      "floor": 2,
+      "pin": "V14",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728357400
+    },
+    {
+      "id": 1782728356854.3833,
+      "floor": 2,
+      "pin": "V15",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728357400
+    },
+    {
+      "id": 1782728358362.6003,
+      "floor": 1,
+      "pin": "V10",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728359398
+    },
+    {
+      "id": 1782728358364.7737,
+      "floor": 1,
+      "pin": "V11",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728359398
+    },
+    {
+      "id": 1782728358365.1213,
+      "floor": 1,
+      "pin": "V12",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728359398
+    },
+    {
+      "id": 1782728358367.2449,
+      "floor": 1,
+      "pin": "V13",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728359398
+    },
+    {
+      "id": 1782728358367.6357,
+      "floor": 1,
+      "pin": "V14",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728359398
+    },
+    {
+      "id": 1782728358368.0513,
+      "floor": 1,
+      "pin": "V15",
+      "value": "0",
+      "sent": true,
+      "ts": 1782728359398
+    },
+    {
+      "id": 1782728360866.9348,
+      "floor": 1,
+      "pin": "V10",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728361725
+    },
+    {
+      "id": 1782728360868.8293,
+      "floor": 1,
+      "pin": "V11",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728361725
+    },
+    {
+      "id": 1782728360871.8147,
+      "floor": 1,
+      "pin": "V12",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728361725
+    },
+    {
+      "id": 1782728360873.0056,
+      "floor": 1,
+      "pin": "V13",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728361725
+    },
+    {
+      "id": 1782728360876.8154,
+      "floor": 1,
+      "pin": "V14",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728361725
+    },
+    {
+      "id": 1782728360878.0325,
+      "floor": 1,
+      "pin": "V15",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728361725
+    },
+    {
+      "id": 1782728360880.77,
+      "floor": 2,
+      "pin": "V10",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728362618
+    },
+    {
+      "id": 1782728360882.7131,
+      "floor": 2,
+      "pin": "V11",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728362618
+    },
+    {
+      "id": 1782728360884.655,
+      "floor": 2,
+      "pin": "V12",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728362618
+    },
+    {
+      "id": 1782728360886.169,
+      "floor": 2,
+      "pin": "V13",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728362618
+    },
+    {
+      "id": 1782728360888.3015,
+      "floor": 2,
+      "pin": "V14",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728362618
+    },
+    {
+      "id": 1782728360891.8442,
+      "floor": 2,
+      "pin": "V15",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728362618
+    },
+    {
+      "id": 1782728365967.9143,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728365971.159,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728366709.7832,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728366712.365,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728366912.874,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728366916.1687,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728367052.146,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728367056.9607,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728367221.5618,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728367225.0107,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728367414.2207,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728367418.25,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728367584
+    },
+    {
+      "id": 1782728367603.4146,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728367607.9392,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728367816.1858,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728367820.8794,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728367927.1343,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728367931.7334,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728368101.8145,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728368106.7715,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728368255.246,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728368260.5144,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728368472.4268,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728368476.5493,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728368604
+    },
+    {
+      "id": 1782728368635.0962,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728368638.5186,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728368787.934,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728368791.589,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728368951.3867,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728368956.8918,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369172.675,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369176.387,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369351.355,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369356.0188,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369528.4385,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369532.8438,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369795.6877,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369800.1372,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369885.5544,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728369889.9702,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728370053.9788,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728370058.9006,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728370248.624,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728370252.9412,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728370457.6023,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728370459.9312,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728370652
+    },
+    {
+      "id": 1782728370672.8674,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728371591
+    },
+    {
+      "id": 1782728370676.4646,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728371591
+    },
+    {
+      "id": 1782728370745.184,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728371591
+    },
+    {
+      "id": 1782728370750.496,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728371591
+    },
+    {
+      "id": 1782728370923.7896,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728371591
+    },
+    {
+      "id": 1782728370926.6382,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728371591
+    },
+    {
+      "id": 1782728371064.8806,
+      "floor": 2,
+      "pin": "BUZZER",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728371591
+    },
+    {
+      "id": 1782728371068.2725,
+      "floor": 2,
+      "pin": "RED_LED",
+      "value": "1",
+      "sent": true,
+      "ts": 1782728371591
+    }
+  ]
+}
